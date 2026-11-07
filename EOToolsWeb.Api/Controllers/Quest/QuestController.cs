@@ -47,6 +47,7 @@ public class QuestController(EoToolsDbContext db, UpdateQuestDataService updateS
         savedQuest.RemovedOnUpdateId = quest.RemovedOnUpdateId;
 
         savedQuest.Tracker = quest.Tracker;
+        savedQuest.TrackerV2 = quest.TrackerV2;
 
         savedQuest.SeasonId = quest.SeasonId;
         savedQuest.QuestProgressResetType = quest.QuestProgressResetType;

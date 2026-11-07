@@ -492,6 +492,11 @@ namespace EOToolsWeb.Api.Migrations
                         .HasColumnType("TEXT")
                         .HasJsonPropertyName("tracker");
 
+                    b.Property<string>("TrackerV2")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("trackerV2");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Code", "ApiId")

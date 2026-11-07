@@ -48,10 +48,10 @@ namespace EOToolsWeb.Api.Database
         private EoToolsUsersDbContext UserDb { get; }
 
 
-        /* public EoToolsDbContext()
+        public EoToolsDbContext()
         {
         }
-        */
+        
         
 
         public EoToolsDbContext(ICurrentSession session, EoToolsUsersDbContext userDb)

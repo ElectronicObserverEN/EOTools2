@@ -45,6 +45,9 @@ namespace EOToolsWeb.Shared.Quests
         [JsonPropertyName("tracker")]
         public string Tracker { get; set; } = "";
 
+        [JsonPropertyName("trackerV2")]
+        public string TrackerV2 { get; set; } = "";
+
         [JsonPropertyName("progressResetType")]
         public QuestProgressResetType? QuestProgressResetType { get; set; }
     }

@@ -32,6 +32,9 @@ public partial class QuestViewModel : ObservableObject
     public partial string Tracker { get; set; }
 
     [ObservableProperty]
+    public partial string TrackerV2 { get; set; }
+
+    [ObservableProperty]
     public partial int ApiId { get; set; }
 
     [ObservableProperty]
@@ -133,6 +136,7 @@ public partial class QuestViewModel : ObservableObject
         DescEN = Model.DescEN;
 
         Tracker = Model.Tracker;
+        TrackerV2 = Model.TrackerV2;
 
         RemovedOnUpdateId = Model.RemovedOnUpdateId;
         AddedOnUpdateId = Model.AddedOnUpdateId;
@@ -161,6 +165,7 @@ public partial class QuestViewModel : ObservableObject
         Model.DescEN = DescEN;
 
         Model.Tracker = Tracker;
+        Model.TrackerV2 = TrackerV2;
 
         Model.RemovedOnUpdateId = RemovedOnUpdateId;
         Model.AddedOnUpdateId = AddedOnUpdateId;

@@ -1,4 +1,4 @@
-<Window
+﻿<Window
 	x:Class="EOToolsWeb.Views.Quests.QuestEditView"
 	xmlns="https://github.com/avaloniaui"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -30,6 +30,7 @@
 			</Grid.ColumnDefinitions>
 
 			<Grid.RowDefinitions>
+				<RowDefinition Height="*" />
 				<RowDefinition Height="*" />
 				<RowDefinition Height="*" />
 				<RowDefinition Height="*" />
@@ -217,15 +218,24 @@
 				Text="{Binding Tracker}"
 				TextWrapping="Wrap" />
 
-			<TextBlock
+			<TextBox
 				Grid.Row="10"
+				Grid.Column="1"
+				Grid.ColumnSpan="3"
+				Height="100"
+				Margin="5"
+				Text="{Binding TrackerV2}"
+				TextWrapping="Wrap" />
+
+			<TextBlock
+				Grid.Row="11"
 				Grid.Column="0"
 				Margin="5"
 				Text="Resets daily ?"
 				/>
 			
 			<CheckBox
-				Grid.Row="10"
+				Grid.Row="12"
 				Grid.Column="1"
 				Margin="5"
 				IsChecked="{Binding ProgressResetsDaily}" />
