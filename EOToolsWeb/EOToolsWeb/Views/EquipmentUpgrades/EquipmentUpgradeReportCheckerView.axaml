@@ -1,0 +1,135 @@
+<UserControl
+	x:Class="EOToolsWeb.Views.EquipmentUpgrades.EquipmentUpgradeReportCheckerView"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:local="clr-namespace:EOToolsWeb.ViewModels.EquipmentUpgrades"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	d:DesignHeight="450"
+	d:DesignWidth="1000"
+	x:DataType="local:EquipmentUpgradeReportCheckerViewModel"
+	mc:Ignorable="d">
+
+	<Grid Margin="10" RowDefinitions="Auto,Auto,*,Auto">
+
+		<StackPanel Grid.Row="0" Spacing="5">
+			<TextBlock Text="Paste the upgrade report, one line per issue:" />
+			<TextBlock FontSize="12" Opacity="0.7" Text="&lt;ship&gt; (&lt;id&gt;) is missing an upgrade : &lt;equipment&gt; (&lt;day&gt;)      or      &lt;ship&gt; (&lt;id&gt;) can't upgrade : &lt;equipment&gt; (&lt;day&gt;)" />
+			<TextBox
+				Height="130"
+				AcceptsReturn="True"
+				FontFamily="Consolas,Menlo,monospace"
+				TextWrapping="NoWrap"
+				Text="{Binding ReportText}" />
+		</StackPanel>
+
+		<StackPanel
+			Grid.Row="1"
+			Margin="0,8"
+			Orientation="Horizontal"
+			Spacing="10">
+			<Button
+				Command="{Binding AnalyzeCommand}"
+				Content="Show changes"
+				IsEnabled="{Binding !IsBusy}" />
+			<TextBlock VerticalAlignment="Center" Text="{Binding StatusMessage}" />
+		</StackPanel>
+
+		<DataGrid
+			Grid.Row="2"
+			AutoGenerateColumns="False"
+			CanUserSortColumns="False"
+			IsReadOnly="False"
+			ItemsSource="{Binding Changes}"
+			VerticalScrollBarVisibility="Visible">
+			<DataGrid.Columns>
+
+				<DataGridTemplateColumn Header="Apply">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<CheckBox
+								HorizontalAlignment="Center"
+								IsChecked="{Binding IsSelected, Mode=TwoWay}"
+								IsEnabled="{Binding CanApply}" />
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn Header="Action" IsReadOnly="True">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<TextBlock VerticalAlignment="Center" Text="{Binding StateText}" />
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn Header="Ship" IsReadOnly="True">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<TextBlock VerticalAlignment="Center" Text="{Binding ShipText}" />
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn Header="Equipment" IsReadOnly="True">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<TextBlock VerticalAlignment="Center" Text="{Binding EquipmentText}" />
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn Header="Day" IsReadOnly="True">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<TextBlock VerticalAlignment="Center" Text="{Binding DayText}" />
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn Header="Improvement">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<Grid>
+								<!--  Several improvements can receive the helper: the user picks  -->
+								<ComboBox
+									MinWidth="260"
+									IsVisible="{Binding HasImprovementChoice}"
+									ItemsSource="{Binding ImprovementOptions}"
+									SelectedItem="{Binding SelectedImprovement, Mode=TwoWay}" />
+								<TextBlock
+									VerticalAlignment="Center"
+									IsVisible="{Binding !HasImprovementChoice}"
+									Text="{Binding SelectedImprovement.Label}" />
+							</Grid>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn Width="*" Header="Details" IsReadOnly="True">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="local:EquipmentUpgradeReportChangeViewModel">
+							<TextBlock
+								VerticalAlignment="Center"
+								Text="{Binding Info}"
+								TextWrapping="Wrap" />
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+
+		<StackPanel
+			Grid.Row="3"
+			Margin="0,8,0,0"
+			HorizontalAlignment="Right"
+			Orientation="Horizontal"
+			Spacing="10">
+			<Button Command="{Binding SelectAllCommand}" Content="Select / unselect all" />
+			<Button
+				Command="{Binding ApplySelectedCommand}"
+				Content="Apply selected changes"
+				IsEnabled="{Binding !IsBusy}" />
+		</StackPanel>
+	</Grid>
+</UserControl>

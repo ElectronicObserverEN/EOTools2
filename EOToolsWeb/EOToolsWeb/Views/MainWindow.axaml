@@ -53,6 +53,10 @@
 				Command="{Binding OpenEquipmentsCommand}"
 				Header="Equipments"
 				IsVisible="{Binding CurrentUserKind, Converter={StaticResource IsAdminConverter}, FallbackValue={x:False}}" />
+			<MenuItem
+				Command="{Binding OpenEquipmentUpgradeReportCheckerCommand}"
+				Header="Upgrade report"
+				IsVisible="{Binding CurrentUserKind, Converter={StaticResource IsAdminConverter}, FallbackValue={x:False}}" />
 
 			<MenuItem Command="{Binding OpenTranslationsManagerCommand}" Header="Translations" />
 

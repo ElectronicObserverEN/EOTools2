@@ -49,6 +49,7 @@ public partial class MainViewModel : ViewModelBase
     public EquipmentManagerViewModel EquipmentManager { get; }
     public EquipmentViewModel EquipmentViewModel { get; }
     public EquipmentUpgradeImprovmentViewModel EquipmentUpgradeImprovmentViewModel { get; }
+    public EquipmentUpgradeReportCheckerViewModel EquipmentUpgradeReportChecker { get; }
     public UseItemManagerViewModel UseItemManager { get; }
 
     public EquipmentPickerViewModel EquipmentPicker { get; }
@@ -97,6 +98,7 @@ public partial class MainViewModel : ViewModelBase
         EquipmentManager = provider.GetRequiredService<EquipmentManagerViewModel>();
         EquipmentViewModel = provider.GetRequiredService<EquipmentViewModel>();
         EquipmentUpgradeImprovmentViewModel = provider.GetRequiredService<EquipmentUpgradeImprovmentViewModel>();
+        EquipmentUpgradeReportChecker = provider.GetRequiredService<EquipmentUpgradeReportCheckerViewModel>();
         UseItemManager = provider.GetRequiredService<UseItemManagerViewModel>();
         EquipmentPicker = provider.GetRequiredService<EquipmentPickerViewModel>();
         ShipLocksManager = provider.GetRequiredService<ShipLocksManagerViewModel>();
@@ -170,6 +172,12 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentViewModel = EquipmentManager;
         await EquipmentManager.LoadAllEquipments();
+    }
+
+    [RelayCommand]
+    private void OpenEquipmentUpgradeReportChecker()
+    {
+        CurrentViewModel = EquipmentUpgradeReportChecker;
     }
 
     [RelayCommand]

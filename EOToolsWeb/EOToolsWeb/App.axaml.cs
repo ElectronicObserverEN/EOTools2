@@ -74,6 +74,7 @@ namespace EOToolsWeb
 
             // Equipment Upgrades
             collection.AddScoped<EquipmentUpgradeImprovmentViewModel>();
+            collection.AddScoped<EquipmentUpgradeReportCheckerViewModel>();
 
             // Use item
             collection.AddScoped<UseItemManagerViewModel>();
