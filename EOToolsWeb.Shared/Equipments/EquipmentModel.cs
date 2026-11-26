@@ -7,6 +7,10 @@ public class EquipmentModel
     [JsonPropertyName("id")]
     public int Id { get; set; }
 
+    [JsonPropertyName("max_upg")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? MaxUpgradeLevel { get; set; }
+
     [JsonPropertyName("api_id")]
     public int ApiId { get; set; }
 

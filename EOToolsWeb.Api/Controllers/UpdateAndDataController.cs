@@ -17,6 +17,7 @@ public class UpdateAndDataController() : ControllerBase
         "Locks.json",
         "Quests.json",
         "QuestTrackers.json",
+        "QuestTrackersV2.json",
         "QuestsMetadata.json",
         "Seasons.json",
         "ShipClass.json",

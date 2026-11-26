@@ -1,4 +1,4 @@
-using EOToolsWeb.Api.Database;
+﻿using EOToolsWeb.Api.Database;
 using EOToolsWeb.Api.Services.UpdateData;
 using EOToolsWeb.Shared.Equipments;
 using EOToolsWeb.Shared.Users;
@@ -37,6 +37,7 @@ public class EquipmentsController(EoToolsDbContext db, UpdateEquipmentDataServic
         savedEquipment.NameJP = equipment.NameJP;
         savedEquipment.CanBeCrafted = equipment.CanBeCrafted;
         savedEquipment.ApiId = equipment.ApiId;
+        savedEquipment.MaxUpgradeLevel = equipment.MaxUpgradeLevel;
 
         Database.Equipments.Update(savedEquipment);
         await Database.SaveChangesAsync();

@@ -1,4 +1,4 @@
-<Window
+﻿<Window
 	x:Class="EOToolsWeb.Views.Equipments.EquipmentEditView"
 	xmlns="https://github.com/avaloniaui"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -29,6 +29,7 @@
 			</Grid.ColumnDefinitions>
 
 			<Grid.RowDefinitions>
+				<RowDefinition Height="*" />
 				<RowDefinition Height="*" />
 				<RowDefinition Height="*" />
 				<RowDefinition Height="*" />
@@ -85,8 +86,21 @@
 				Margin="5"
 				IsChecked="{Binding CanBeCrafted}" />
 
-			<StackPanel
+			<TextBlock
 				Grid.Row="4"
+				Grid.Column="0"
+				Margin="5"
+				Text="Upgrade cap" />
+
+			<NumericUpDown
+				Grid.Row="4"
+				Grid.Column="1"
+				Margin="5"
+				
+				Value="{Binding MaxUpgradeLevel}" />
+
+			<StackPanel
+				Grid.Row="5"
 				Grid.Column="0"
 				Grid.ColumnSpan="2"
 				Orientation="Vertical">

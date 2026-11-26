@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using EOToolsWeb.Api.Database;
 using EOToolsWeb.Api.Models.EquipmentUpgrades;
 using EOToolsWeb.Api.Services.GitManager;
+using EOToolsWeb.Shared.Equipments;
 using EOToolsWeb.Shared.EquipmentUpgrades;
 using Microsoft.EntityFrameworkCore;
 
@@ -34,8 +35,13 @@ public class UpdateEquipmentUpgradeDataService(IGitManagerService git, EoToolsDb
         List<EquipmentUpgradeModel> allUpgrades = GetAllUpgrades();
         CleanUpDbBeforePush(allUpgrades);
 
+        List<EquipmentModel> allEq = Database.Equipments.ToList();
+
         List<EquipmentUpgradeDataModel> upgradesJson = allUpgrades
-            .Select(upg => new EquipmentUpgradeDataModel(upg))
+            .Select(upg => new EquipmentUpgradeDataModel(upg)
+            {
+                MaxUpgradeLevel = allEq.FirstOrDefault(eq => eq.ApiId == upg.EquipmentId)?.MaxUpgradeLevel
+            })
             .ToList();
 
         upgradesJson.ForEach(upgrade => PopulateProperties(upgrade, allUpgrades));

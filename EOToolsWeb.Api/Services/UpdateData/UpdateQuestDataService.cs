@@ -219,7 +219,7 @@ public class UpdateQuestDataService(IGitManagerService git, EoToolsDbContext db,
         List<QuestModel> questlist = Database.Quests
             .AsEnumerable()
             .Where(quest => !HasQuestEnded(quest))
-            .Where(quest => !string.IsNullOrEmpty(quest.Tracker) || !!string.IsNullOrEmpty(quest.TrackerV2))
+            .Where(quest => !string.IsNullOrEmpty(quest.Tracker) || !string.IsNullOrEmpty(quest.TrackerV2))
             .OrderBy(quest => quest.ApiId)
             .ToList();
 

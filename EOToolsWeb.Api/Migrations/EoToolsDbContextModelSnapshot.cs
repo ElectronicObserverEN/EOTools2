@@ -308,6 +308,10 @@ namespace EOToolsWeb.Api.Migrations
                         .HasColumnType("INTEGER")
                         .HasJsonPropertyName("development");
 
+                    b.Property<int?>("MaxUpgradeLevel")
+                        .HasColumnType("INTEGER")
+                        .HasJsonPropertyName("max_upg");
+
                     b.Property<string>("NameEN")
                         .IsRequired()
                         .HasColumnType("TEXT")

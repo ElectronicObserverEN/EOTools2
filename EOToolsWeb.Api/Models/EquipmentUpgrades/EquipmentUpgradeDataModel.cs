@@ -7,6 +7,10 @@ public class EquipmentUpgradeDataModel(EquipmentUpgradeModel model)
 {
     [JsonPropertyName("eq_id")] public int EquipmentId => model.EquipmentId;
 
+    [JsonPropertyName("max_upg_lvl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] 
+    public int? MaxUpgradeLevel { get; set; }
+
     /// <summary>
     /// Improvments possibles for this equipment
     /// </summary>

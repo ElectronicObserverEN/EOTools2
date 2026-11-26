@@ -30,6 +30,9 @@ public partial class EquipmentViewModel(HttpClient client) : ViewModelBase
     [ObservableProperty]
     private List<int> _upgradeIds = [];
 
+    [ObservableProperty]
+    public partial int? MaxUpgradeLevel { get; set; }
+
     private HttpClient HttpClient { get; } = client;
 
     public Interaction<EquipmentUpgradeImprovmentModel, bool> ShowUpgradeEditDialog { get; } = new();
@@ -40,6 +43,7 @@ public partial class EquipmentViewModel(HttpClient client) : ViewModelBase
         NameEN = Model.NameEN;
         ApiId = Model.ApiId;
         CanBeCrafted = Model.CanBeCrafted;
+        MaxUpgradeLevel = Model.MaxUpgradeLevel;
 
         if (Model.ApiId > 0)
         {
@@ -57,6 +61,7 @@ public partial class EquipmentViewModel(HttpClient client) : ViewModelBase
         Model.NameEN = NameEN;
         Model.ApiId = ApiId;
         Model.CanBeCrafted = CanBeCrafted;
+        Model.MaxUpgradeLevel = MaxUpgradeLevel;
     }
 
 
