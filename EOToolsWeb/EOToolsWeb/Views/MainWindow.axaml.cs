@@ -60,6 +60,7 @@ public partial class MainWindow : ReactiveWindow<MainViewModel>
         this.WhenActivated(d => d(ViewModel!.EquipmentManager.ShowEditDialog.RegisterHandler(DoShowEditDialogAsync)));
         this.WhenActivated(d => d(ViewModel!.EquipmentManager.ShowPicker.RegisterHandler(DoShowPickerDialogAsync)));
         this.WhenActivated(d => d(ViewModel!.EquipmentViewModel.ShowUpgradeEditDialog.RegisterHandler(DoShowEditDialogAsync)));
+        this.WhenActivated(d => d(ViewModel!.EquipmentManager.ShowDuplicatesDialog.RegisterHandler(DoShowDuplicatesDialogAsync)));
 
         this.WhenActivated(d => d(ViewModel!.UseItemManager.ShowPicker.RegisterHandler(DoShowPickerDialogAsync)));
 
@@ -221,6 +222,15 @@ public partial class MainWindow : ReactiveWindow<MainViewModel>
 
         bool result = await dialog.ShowDialog<bool?>(this) is true;
         interaction.SetOutput(result);
+    }
+
+    private async Task DoShowDuplicatesDialogAsync(IInteractionContext<EquipmentDuplicateTranslationsViewModel, bool> interaction)
+    {
+        EquipmentDuplicateTranslationsView dialog = new();
+        dialog.DataContext = interaction.Input;
+
+        await dialog.ShowDialog(this);
+        interaction.SetOutput(true);
     }
 
     private async Task DoShowEditDialogAsync(IInteractionContext<EquipmentViewModel, bool> interaction)

@@ -28,6 +28,9 @@ public record UpdateFileModel
     [JsonPropertyName("QuestTrackers")]
     public int QuestTrackers { get; set; }
 
+    [JsonPropertyName("QuestTrackers2")]
+    public int QuestTrackers2 { get; set; }
+
     [JsonPropertyName("Locks")]
     public int Locks { get; set; }
 

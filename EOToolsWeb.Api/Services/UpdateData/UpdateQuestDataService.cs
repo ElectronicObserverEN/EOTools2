@@ -21,7 +21,6 @@ public class UpdateQuestDataService(IGitManagerService git, EoToolsDbContext db,
 
     private string UpdateFilePath => Path.Combine(GitManager.FolderPath, "Translations", "en-US", "update.json");
     private string UpdateDataFilePath => Path.Combine(GitManager.FolderPath, "update.json");
-    public string TrackersFilePath => Path.Combine(GitManager.FolderPath, "Data", "QuestTrackers.json");
     public string TrackersV2FilePath => Path.Combine(GitManager.FolderPath, "Data", "QuestTrackersV2.json");
     public string TimeLimitedQuestFilePath => Path.Combine(GitManager.FolderPath, "Data", "QuestsMetadata.json");
     public string QuestsTranslationsFilePath => Path.Combine(GitManager.FolderPath, "Translations", "en-US", "quest.json");
@@ -210,27 +209,22 @@ public class UpdateQuestDataService(IGitManagerService git, EoToolsDbContext db,
         // Get version
         JsonObject? updateJson = JsonSerializer.Deserialize<JsonObject>(await File.ReadAllTextAsync(UpdateDataFilePath));
 
-        if (updateJson?["QuestTrackers"] is null) return;
+        if (updateJson?["QuestTrackers2"] is null) return;
 
-        int version = updateJson["QuestTrackers"].GetValue<int>() + 1;
+        int version = updateJson["QuestTrackers2"].GetValue<int>() + 1;
 
-        updateJson["QuestTrackers"] = version;
+        updateJson["QuestTrackers2"] = version;
 
         List<QuestModel> questlist = Database.Quests
             .AsEnumerable()
             .Where(quest => !HasQuestEnded(quest))
-            .Where(quest => !string.IsNullOrEmpty(quest.Tracker) || !string.IsNullOrEmpty(quest.TrackerV2))
+            .Where(quest => !string.IsNullOrEmpty(quest.TrackerV2))
             .OrderBy(quest => quest.ApiId)
             .ToList();
 
-        string toSerialize = string.Join(",\n\t", questlist.Where(quest => !string.IsNullOrEmpty(quest.Tracker)).Select(q => q.Tracker));
-        toSerialize = $"[\n\t{toSerialize}\n]";
-
         await DatabaseSyncService.StageDatabaseChangesToGit();
 
-        await File.WriteAllTextAsync(TrackersFilePath, toSerialize, Encoding.UTF8);
-
-        toSerialize = string.Join(",\n\t", questlist.Where(quest => !string.IsNullOrEmpty(quest.TrackerV2)).Select(q => q.TrackerV2));
+        string toSerialize = string.Join(",\n\t", questlist.Select(q => q.TrackerV2));
         toSerialize = $"[\n\t{toSerialize}\n]";
 
         await File.WriteAllTextAsync(TrackersV2FilePath, toSerialize, Encoding.UTF8);

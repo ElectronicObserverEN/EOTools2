@@ -119,8 +119,57 @@ public class UpdateEquipmentDataService(IGitManagerService git, EoToolsDbContext
         return tls;
     }
 
+    /// <summary>
+    /// Lists equipment translation entries sharing the same EquipmentId (ApiId), grouped.
+    /// </summary>
+    public async Task<List<List<EquipmentTranslationModel>>> GetDuplicateTranslations()
+    {
+        List<EquipmentTranslationModel> all = await Database.EquipmentTranslations
+            .Include(nameof(EquipmentTranslationModel.Translations))
+            .ToListAsync();
+
+        return all
+            .GroupBy(tl => tl.EquipmentId)
+            .Where(g => g.Count() > 1)
+            .Select(g => g.OrderBy(tl => tl.Id).ToList())
+            .OrderBy(g => g[0].EquipmentId)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Keeps one translation entry and deletes the other entries for the same EquipmentId.
+    /// </summary>
+    public async Task<bool> KeepTranslation(int idToKeep)
+    {
+        EquipmentTranslationModel? keep = await Database.EquipmentTranslations
+            .FirstOrDefaultAsync(tl => tl.Id == idToKeep);
+
+        if (keep is null) return false;
+
+        List<EquipmentTranslationModel> others = await Database.EquipmentTranslations
+            .Include(nameof(EquipmentTranslationModel.Translations))
+            .Where(tl => tl.EquipmentId == keep.EquipmentId && tl.Id != keep.Id)
+            .ToListAsync();
+
+        foreach (EquipmentTranslationModel other in others)
+        {
+            Database.RemoveRange(other.Translations);
+        }
+
+        Database.EquipmentTranslations.RemoveRange(others);
+        await Database.SaveChangesAsync();
+
+        return true;
+    }
+
     public async Task AddTranslation(EquipmentModel eq)
     {
+        // Never create a second entry for the same equipment
+        if (await Database.EquipmentTranslations.AnyAsync(t => t.EquipmentId == eq.ApiId))
+        {
+            return;
+        }
+
         EquipmentTranslationModel tl = new()
         {
             EquipmentId = eq.ApiId,
@@ -142,7 +191,7 @@ public class UpdateEquipmentDataService(IGitManagerService git, EoToolsDbContext
     {
         EquipmentTranslationModel? tlFound = await Database.EquipmentTranslations
             .Include(tl => tl.Translations)
-            .FirstOrDefaultAsync(tl => tl.EquipmentId == eq.Id);
+            .FirstOrDefaultAsync(tl => tl.EquipmentId == eq.ApiId);
 
         if (tlFound is null)
         {

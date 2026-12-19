@@ -1,0 +1,62 @@
+<Window
+	x:Class="EOToolsWeb.Views.Equipments.EquipmentDuplicateTranslationsView"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:equipments="clr-namespace:EOToolsWeb.ViewModels.Equipments"
+	Title="Duplicate equipment translations"
+	Width="1000"
+	Height="600"
+	x:DataType="equipments:EquipmentDuplicateTranslationsViewModel">
+
+	<Grid Margin="5" RowDefinitions="Auto,*,Auto">
+		<TextBlock Grid.Row="0" Margin="0,0,0,5" Text="{Binding Status}" />
+
+		<ScrollViewer Grid.Row="1">
+			<ItemsControl ItemsSource="{Binding Groups}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="equipments:EquipmentDuplicateGroup">
+						<Border
+							Margin="0,0,0,8"
+							Padding="5"
+							BorderBrush="Gray"
+							BorderThickness="1"
+							CornerRadius="3">
+							<StackPanel>
+								<TextBlock FontWeight="Bold" Text="{Binding Header}" />
+								<ItemsControl ItemsSource="{Binding Entries}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate x:DataType="equipments:EquipmentDuplicateEntry">
+											<Grid Margin="0,3" ColumnDefinitions="Auto,70,*">
+												<Button
+													Grid.Column="0"
+													Command="{Binding $parent[Window].((equipments:EquipmentDuplicateTranslationsViewModel)DataContext).KeepCommand}"
+													CommandParameter="{Binding}"
+													Content="Keep this one" />
+												<TextBlock
+													Grid.Column="1"
+													Margin="8,0"
+													VerticalAlignment="Center"
+													Text="{Binding Id, StringFormat='Id {0}'}" />
+												<TextBlock
+													Grid.Column="2"
+													VerticalAlignment="Center"
+													Text="{Binding Summary}"
+													TextWrapping="Wrap" />
+											</Grid>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+
+		<Button
+			Name="CloseButton"
+			Grid.Row="2"
+			HorizontalAlignment="Right"
+			Content="Close" />
+	</Grid>
+</Window>

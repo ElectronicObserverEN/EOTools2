@@ -28,6 +28,8 @@ public partial class EquipmentManagerViewModel : ViewModelBase
     public Interaction<EquipmentViewModel, bool> ShowEditDialog { get; } = new();
     public Interaction<object?, EquipmentModel?> ShowPicker { get; } = new();
 
+    public Interaction<EquipmentDuplicateTranslationsViewModel, bool> ShowDuplicatesDialog { get; } = new();
+
     public EquipmentManagerViewModel(HttpClient client, EquipmentViewModel viewModel)
     {
         HttpClient = client;
@@ -142,6 +144,27 @@ public partial class EquipmentManagerViewModel : ViewModelBase
         try
         {
             await HttpClient.PutAsync("Equipments/pushEquipments", null);
+        }
+        catch (Exception ex)
+        {
+            await HandleException(ex);
+        }
+    }
+
+    [RelayCommand]
+    private async Task ManageDuplicateTranslations()
+    {
+        try
+        {
+            await LoadAllEquipments();
+
+            EquipmentDuplicateTranslationsViewModel vm = new(HttpClient)
+            {
+                ShowDialogService = ShowDialogService,
+            };
+
+            await vm.Load(AllEquipments);
+            await ShowDuplicatesDialog.Handle(vm);
         }
         catch (Exception ex)
         {

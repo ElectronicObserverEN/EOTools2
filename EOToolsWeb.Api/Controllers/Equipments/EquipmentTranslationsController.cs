@@ -108,6 +108,22 @@ public class EquipmentTranslationsController(EoToolsDbContext db, UpdateEquipmen
         return Ok(savedData);
     }
 
+    /// <summary>Groups of translation entries that share the same equipment.</summary>
+    [HttpGet("duplicates")]
+    [Authorize(AuthenticationSchemes = "TokenAuthentication", Roles = nameof(UserKind.Admin))]
+    public async Task<List<List<EquipmentTranslationModel>>> GetDuplicates()
+    {
+        return await UpdateEquipmentDataService.GetDuplicateTranslations();
+    }
+
+    /// <summary>Keeps the translation entry with this id and deletes its duplicates.</summary>
+    [HttpDelete("duplicates/keep/{id}")]
+    [Authorize(AuthenticationSchemes = "TokenAuthentication", Roles = nameof(UserKind.Admin))]
+    public async Task<IActionResult> KeepTranslation(int id)
+    {
+        return await UpdateEquipmentDataService.KeepTranslation(id) ? Ok() : NotFound();
+    }
+
     [HttpPut("pushTranslations")]
     [Authorize(AuthenticationSchemes = "TokenAuthentication", Roles = nameof(UserKind.Admin))]
     public async Task<IActionResult> UpdateData()
